@@ -2,12 +2,17 @@
 
 ## Blueprint
 
-amberPendant is a graduation-design AI wearable: a small pendant (not glasses)
-whose ESP32 core only handles a microphone, a speaker or haptic motor, and a
-button. Everything smart runs on a bridge on the laptop, which turns speech
-into text, asks Claude with the wearer's amber memory as tools, and sends
-speech, captions, or a buzz back. Until the hardware exists, a simulator on the
-laptop plays the device, using the same protocol the real board will.
+amberPendant connects AI to physical accessories. The device stays small and
+simple: a microphone, a speaker or vibration motor, and a button. A bridge on
+the laptop links it to Claude and amber memory. What it will do is still under
+discussion, but every AI accessory needs this connection, so amberPendant is
+the base for all my other accessory projects.
+
+How it works: the ESP32 core only handles input and output; everything smart
+runs on the bridge, which turns speech into text, asks Claude with the
+wearer's amber memory as tools, and sends speech, captions, or a buzz back.
+Until the hardware exists, a simulator on the laptop plays the device, using
+the same protocol the real board will.
 
 ```text
  device (simulated now, ESP32 later)        bridge (laptop)
