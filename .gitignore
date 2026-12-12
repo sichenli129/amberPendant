@@ -1,0 +1,25 @@
+# Secrets
+secret.json
+.env
+.env.*
+
+# Private runtime data
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Personal Claude Code settings (the shared .claude/settings.json is committed)
+.claude/settings.local.json
+
+# Machine-specific bridge config (copy from config/*.example.*)
+config/mcp_servers.json

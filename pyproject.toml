@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amberpendant"
+version = "0.1.0"
+description = "amberPendant: AI wearable prototype (laptop bridge + simulated ESP32 device)"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.20",
+    "websockets>=14",
+    "numpy",
+    "mcp",
+    "faster-whisper",
+    "pyttsx3; sys_platform == 'win32'",
+    "sounddevice",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+amber-bridge = "amber_bridge.main:run"
+amber-device-sim = "device_sim.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: uses real services (Claude API, mic, speaker); costs money"]

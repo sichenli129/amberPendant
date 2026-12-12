@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "amber": {
+      "command": "REPLACE_WITH_THE_COMMAND_THAT_STARTS_AMBER",
+      "args": [],
+      "env": {}
+    }
+  }
+}
