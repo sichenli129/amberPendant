@@ -1,9 +1,11 @@
 {
   "mcpServers": {
     "amber": {
-      "command": "REPLACE_WITH_THE_COMMAND_THAT_STARTS_AMBER",
-      "args": [],
-      "env": {}
+      "type": "http",
+      "url": "http://127.0.0.1:47330/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AMBER_MEMORY_TOKEN}"
+      }
     }
   }
 }

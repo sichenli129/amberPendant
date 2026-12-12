@@ -20,10 +20,14 @@ macOS/Linux: `python3 -m venv .venv`, `source .venv/bin/activate`, same
    run `ant auth login`, or set `ANTHROPIC_API_KEY`, or copy
    `secret.example.json` to `secret.json` and fill in the key. `secret.json` is
    gitignored and must never be committed or printed.
-2. **amber memory:** copy `config/mcp_servers.example.json` to
-   `config/mcp_servers.json` and fill in the command that starts amber (the
-   same one in your Claude Code MCP config). Without it the bridge runs with no
-   memory tools.
+2. **amber memory:** the amber memory server must be running (it starts at
+   logon). Create a token for the pendant yourself, at the console:
+   `python -m amber_memory token-new amber-pendant` (in the amberMemory
+   folder; agents never run owner commands). Put the token in the user
+   environment variable `AMBER_MEMORY_TOKEN`, then copy
+   `config/mcp_servers.example.json` to `config/mcp_servers.json`. Without it
+   the bridge runs with no memory tools. The bridge has no prompt hook, so
+   amber files every memory it writes in the owner's inbox as unverified.
 3. The first voice turn downloads the Whisper model (about 150 MB for `base`).
 
 ## Run

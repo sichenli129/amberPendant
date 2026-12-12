@@ -13,6 +13,9 @@ Version: 0.1.0
   "didn't catch that" haptic on empty audio. Tested with fakes.
 - Claude adapter tool loop with MCP tools: a real stdio MCP server (a fake
   amber) is started, listed, and called. The Claude API itself is faked.
+- MCP over streamable HTTP with a bearer token from the environment, the way
+  the real amber server is reached; a wrong token or unset variable gives no
+  tools instead of an error. Tested against a fake amber HTTP server.
 - Settings parsing and validation.
 
 ## Implemented, not field-tested
@@ -33,6 +36,8 @@ Version: 0.1.0
 
 - `tests/test_round_trip.py`: full voice turn through the real channel,
   simulator, Claude adapter and MCP adapter; captions mode; empty audio.
+- `tests/test_mcp_tools.py`: MCP over HTTP with a bearer token from the
+  environment, wrong token, unset variable.
 - `tests/test_settings.py`: defaults, overrides, secret.json, validation.
 
 ## Current limitations

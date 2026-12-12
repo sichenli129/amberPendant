@@ -14,13 +14,16 @@ reaches Claude. It does not decide when tools are used.
 
 ## Components
 
-- `client.py`: `MCPTools`.
+- `client.py`: `MCPTools`: connects every configured server, lists and routes tools.
+- `transports.py`: opens a stdio or streamable-HTTP transport; `${VAR}` expansion.
 
 ## Owned configuration, secrets, and data
 
 Reads the MCP config file (`../../../config/README.md`): stdio servers
-(`command`, `args`, `env`) or HTTP servers (`url`). Secrets a server needs
-belong in its `env` in the gitignored config, never in code.
+(`command`, `args`, `env`) or streamable-HTTP servers (`url`, `headers`).
+`${VAR}` in args, env values, URLs and headers is filled from the environment,
+so tokens (such as amber memory's bearer token) stay in environment variables
+and never in a file.
 
 ## Dependencies
 
@@ -28,14 +31,16 @@ belong in its `env` in the gitignored config, never in code.
 
 ## Failure behavior
 
-A missing config file means no tools. A server that fails to start is logged
-and skipped; the bridge still runs. A failing tool call returns its error text
+A missing config file means no tools. A server that fails to start, refuses
+the token, or names an unset `${VAR}` is logged and skipped (fail closed: a
+literal `${VAR}` is never sent); the bridge still runs. A failing tool call returns its error text
 with `is_error`, so Claude can recover.
 
 ## Testing
 
 `../../../tests/test_round_trip.py` starts `../../../tests/fake_amber_server.py`
-as a real stdio MCP server.
+as a real stdio MCP server; `../../../tests/test_mcp_tools.py` runs it over HTTP
+with a bearer token, a wrong token, and an unset variable.
 
 ## Disable, replace, remove
 

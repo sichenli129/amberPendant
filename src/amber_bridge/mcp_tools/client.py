@@ -3,8 +3,9 @@
 Reads mcp_servers.json in the same shape Claude Code uses:
 
     {"mcpServers": {
-        "amber": {"command": "npx", "args": ["-y", "amber-mcp"], "env": {}},
-        "other": {"type": "http", "url": "http://localhost:3000/mcp"}
+        "amber": {"type": "http", "url": "http://127.0.0.1:47330/mcp",
+                  "headers": {"Authorization": "Bearer ${AMBER_MEMORY_TOKEN}"}},
+        "local": {"command": "python", "args": ["server.py"], "env": {}}
     }}
 
 Every tool a server lists is offered to Claude as `<server>__<tool>`.
@@ -14,13 +15,13 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 from contextlib import AsyncExitStack
 from pathlib import Path
 from typing import Any
 
 from mcp import ClientSession
-from mcp.client.stdio import StdioServerParameters, stdio_client
+
+from amber_bridge.mcp_tools.transports import open_transport
 
 log = logging.getLogger("amber.mcp")
 
@@ -58,18 +59,7 @@ class MCPTools:
         await self._stack.aclose()
 
     async def _connect(self, name: str, cfg: dict[str, Any]) -> None:
-        if cfg.get("url"):
-            from mcp.client.streamable_http import streamable_http_client
-
-            streams = await self._stack.enter_async_context(streamable_http_client(cfg["url"]))
-        else:
-            params = StdioServerParameters(
-                command=cfg["command"],
-                args=cfg.get("args", []),
-                env={**os.environ, **cfg.get("env", {})},
-            )
-            streams = await self._stack.enter_async_context(stdio_client(params))
-        read, write = streams[0], streams[1]
+        read, write = await open_transport(self._stack, cfg)
         session = await self._stack.enter_async_context(ClientSession(read, write))
         await session.initialize()
         listed = await session.list_tools()
