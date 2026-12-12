@@ -8,7 +8,7 @@ in and out is PCM s16le mono 16 kHz.
 
 ## Public contract
 
-- `WhisperSpeechToText(model_size, language)` → `await transcribe(pcm) -> str`
+- `WhisperSpeechToText(model_size, language, device)` → `await transcribe(pcm) -> str`
 - `OsTextToSpeech(engine, voice)` → `enabled`, `await synthesize(text) -> pcm`
 
 ## Components
@@ -18,7 +18,7 @@ in and out is PCM s16le mono 16 kHz.
 
 ## Owned configuration, secrets, and data
 
-`AMBER_STT_MODEL`, `AMBER_STT_LANG`, `AMBER_TTS`, `AMBER_TTS_VOICE` through
+`AMBER_STT_MODEL`, `AMBER_STT_LANG`, `AMBER_STT_DEVICE` (default `cpu`), `AMBER_TTS`, `AMBER_TTS_VOICE` through
 `Settings`. The Whisper model is downloaded to the user's model cache on first
 use. Audio is never written anywhere except a temporary file for TTS, deleted
 right away.
@@ -29,7 +29,8 @@ right away.
 
 ## Failure behavior
 
-Errors propagate to the turn's error boundary. `AMBER_TTS=none` disables
+If Whisper on a GPU fails because CUDA libraries are missing, it reloads on
+the CPU and retries once. Other errors propagate to the turn's error boundary. `AMBER_TTS=none` disables
 speech output; the device then gets text and a haptic buzz.
 
 ## Testing

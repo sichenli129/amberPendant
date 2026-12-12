@@ -57,6 +57,7 @@ Environment variables, parsed once by `src/amber_bridge/settings.py`:
 | `AMBER_EFFORT` | `low` | Thinking effort; `low` keeps voice replies fast |
 | `AMBER_STT_MODEL` | `base` | Whisper size: `tiny`, `base`, `small`, `medium` |
 | `AMBER_STT_LANG` | auto-detect | Force a language, e.g. `en`, `zh` |
+| `AMBER_STT_DEVICE` | `cpu` | `cuda` uses an NVIDIA GPU (needs NVIDIA's CUDA 12 cuBLAS/cuDNN installed; falls back to CPU if they are missing), `auto` picks for you |
 | `AMBER_TTS` | OS voice | `pyttsx3` (Windows), `say` (macOS), `espeak`, `none` |
 | `AMBER_TTS_VOICE` | system default | Voice name or id |
 | `AMBER_HOST`, `AMBER_PORT` | `0.0.0.0`, `8765` | Where the bridge listens |

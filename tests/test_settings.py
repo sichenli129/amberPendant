@@ -22,3 +22,9 @@ def test_overrides_and_secret(tmp_path):
 def test_bad_mode_fails_at_start(tmp_path):
     with pytest.raises(ValueError):
         load({"AMBER_MODE": "party"}, root=tmp_path)
+
+
+def test_stt_device_defaults_to_cpu_and_is_validated(tmp_path):
+    assert load({}, root=tmp_path).stt_device == "cpu"
+    with pytest.raises(ValueError):
+        load({"AMBER_STT_DEVICE": "gpu"}, root=tmp_path)

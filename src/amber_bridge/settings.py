@@ -24,6 +24,7 @@ class Settings:
     mcp_config_path: Path = ROOT / "config" / "mcp_servers.json"
     stt_model: str = "base"
     stt_language: str | None = None
+    stt_device: str = "cpu"  # "cuda" needs NVIDIA's CUDA 12 libraries installed
     tts_engine: str | None = None  # None = pick the OS default
     tts_voice: str | None = None
     anthropic_api_key: str | None = None  # None = SDK default (env or `ant auth login`)
@@ -33,6 +34,8 @@ class Settings:
             raise ValueError(f"AMBER_MODE must be one of {MODES}, got {self.mode!r}")
         if self.effort not in EFFORTS:
             raise ValueError(f"AMBER_EFFORT must be one of {EFFORTS}, got {self.effort!r}")
+        if self.stt_device not in ("cpu", "cuda", "auto"):
+            raise ValueError(f"AMBER_STT_DEVICE must be cpu, cuda or auto, got {self.stt_device!r}")
         if not 0 < self.port < 65536:
             raise ValueError(f"bad port {self.port}")
 
@@ -58,6 +61,7 @@ def load(env: dict[str, str] | None = None, root: Path = ROOT) -> Settings:
         mcp_config_path=Path(get("AMBER_MCP_CONFIG") or d.mcp_config_path),
         stt_model=get("AMBER_STT_MODEL") or d.stt_model,
         stt_language=get("AMBER_STT_LANG"),
+        stt_device=get("AMBER_STT_DEVICE") or d.stt_device,
         tts_engine=get("AMBER_TTS"),
         tts_voice=get("AMBER_TTS_VOICE"),
         anthropic_api_key=_secret_key(root),

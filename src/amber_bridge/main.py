@@ -33,7 +33,7 @@ def lan_ip() -> str:
 
 async def main(cfg: settings_mod.Settings) -> None:
     async with MCPTools(cfg.mcp_config_path) as tools:
-        stt = WhisperSpeechToText(cfg.stt_model, cfg.stt_language)
+        stt = WhisperSpeechToText(cfg.stt_model, cfg.stt_language, cfg.stt_device)
         tts = OsTextToSpeech(cfg.tts_engine, cfg.tts_voice)
         assistant = None
         if cfg.mode == "assistant":

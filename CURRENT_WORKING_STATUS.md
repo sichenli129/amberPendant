@@ -16,7 +16,7 @@ None.
 
 ## Latest verification
 
-2026-12-12, in a Linux container: `python -m pytest` → 9 passed;
+2026-12-12, in a Linux container: `python -m pytest` → 11 passed;
 `python tools/check_docs.py` → OK. Speech-to-text, text-to-speech and the
 Claude API were fakes; the MCP server was a fake amber. Nothing ran against
 real services, a real mic or a speaker.
